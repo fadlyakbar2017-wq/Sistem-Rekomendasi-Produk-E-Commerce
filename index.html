@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistem Rekomendasi Produk</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(120deg, #667eea, #764ba2);
+            padding: 40px;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            max-width: 700px;
+            margin: auto;
+            border-radius: 14px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        form {
+            margin-top: 20px;
+        }
+
+        input, select, button {
+            padding: 12px;
+            width: 100%;
+            margin-top: 12px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+        }
+
+        button {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #4338ca;
+        }
+
+        .info {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .card {
+            background: #f9fafb;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #4f46e5;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: scale(1.02);
+        }
+
+        .badge {
+            display: inline-block;
+            background: #22c55e;
+            color: white;
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            margin-bottom: 6px;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .loading {
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .spinner {
+            width: 30px;
+            height: 30px;
+            border: 4px solid #ddd;
+            border-top: 4px solid #4f46e5;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Sistem Rekomendasi Produk E-Commerce</h2>
+
+    <form method="POST" onsubmit="showLoading()">
+        <input type="text" name="user_id" placeholder="Masukkan User ID" required>
+
+        <select name="brand">
+            <option value="">-- Semua Brand --</option>
+            <option value="Samsung">Samsung</option>
+            <option value="Apple">Apple</option>
+            <option value="Xiaomi">Xiaomi</option>
+        </select>
+
+        <input type="number" name="min_price" placeholder="Harga Minimum">
+        <input type="number" name="max_price" placeholder="Harga Maksimum">
+
+        <button type="submit">🔍 Rekomendasikan Produk</button>
+    </form>
+
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p>Mencari rekomendasi terbaik...</p>
+    </div>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    {% if recommendations %}
+        <div class="info">
+            Menampilkan <b>{{ recommendations|length }}</b> produk rekomendasi
+        </div>
+
+        {% for item in recommendations %}
+            <div class="card">
+                <div class="badge">Direkomendasikan</div><br>
+                <b>Product ID:</b> {{ item.product_id }} <br>
+                <b>Brand:</b> {{ item.brand }} <br>
+                <b>Harga:</b> Rp {{ "{:,}".format(item.price) }}
+            </div>
+        {% endfor %}
+    {% endif %}
+</div>
+
+<script>
+    function showLoading() {
+        document.getElementById("loading").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
